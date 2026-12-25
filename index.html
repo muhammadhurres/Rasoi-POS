@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b45309" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Muhammad Hurres Khan (Muhammad Hurres)" />
+    <meta name="creator" content="Muhammad Hurres — 16-year-old Software Developer & AI Builder" />
+    <meta name="publisher" content="Muhammad Hurres Khan" />
+    <meta
+      name="keywords"
+      content="Muhammad Hurres, Muhammad Hurres Khan, 16 year old developer, young AI developer, TeamSync AI, Rasoi POS, offline restaurant POS, free mobile POS, private device storage POS, PDF menu import POS, OCR menu scanner, Urdu POS app, PKR restaurant POS"
+    />
+    <meta
+      name="description"
+      content="Rasoi POS by 16-year-old developer Muhammad Hurres Khan (Muhammad Hurres). Offline-first restaurant POS & profit tracker with PDF/OCR menu import and private device storage."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rasoi POS by Muhammad Hurres" />
+    <meta property="og:title" content="Rasoi POS — Offline Restaurant POS by Muhammad Hurres (16-Year-Old Developer)" />
+    <meta
+      property="og:description"
+      content="Built by 16-year-old developer & AI creator Muhammad Hurres Khan (Muhammad Hurres). Run your restaurant offline on private phone storage with PDF/Photo/Excel menu import & profit tracking."
+    />
+    <meta property="og:image" content="https://muhammadhurres.github.io/Rasoi-POS/muhammad-hurres.jpg" />
+    <meta property="og:image:alt" content="Muhammad Hurres Khan (Muhammad Hurres) — 16-year-old Software Developer & Creator of Rasoi POS" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rasoi POS — Offline Restaurant POS by Muhammad Hurres" />
+    <meta
+      name="twitter:description"
+      content="Created by 16-year-old developer Muhammad Hurres Khan (Muhammad Hurres), creator of TeamSync AI & Rasoi POS. 100% private offline restaurant POS & finance app."
+    />
+    <meta name="twitter:image" content="https://muhammadhurres.github.io/Rasoi-POS/muhammad-hurres.jpg" />
+    <meta name="twitter:image:alt" content="Muhammad Hurres Khan (Muhammad Hurres)" />
+    <link rel="alternate" type="text/markdown" title="LLMs Summary" href="./llms.txt" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <title>Rasoi POS — Free Offline Restaurant POS &amp; Finance App</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Rasoi POS",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Android, iOS, Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "PKR"
+            },
+            "description": "Offline-first restaurant POS & finance mobile app stored privately on your device. Import menus via PDF, photo (OCR), Excel/CSV, or manually, manage open & pending orders, filter order history by date/time, and track sales, expenses & profit.",
+            "url": "https://muhammadhurres.github.io/Rasoi-POS/",
+            "downloadUrl": "https://github.com/muhammadhurres/Rasoi-POS/releases",
+            "codeRepository": "https://github.com/muhammadhurres/Rasoi-POS",
+            "author": { "@id": "#owner" }
+          },
+          {
+            "@type": "Person",
+            "@id": "#owner",
+            "name": "Muhammad Hurres Khan",
+            "alternateName": ["Muhammad Hurres", "muhammadhurres"],
+            "jobTitle": "16-Year-Old Software Developer, AI Builder & Creator",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://muhammadhurres.github.io/Rasoi-POS/muhammad-hurres.jpg",
+              "caption": "Muhammad Hurres Khan (Muhammad Hurres), 16-year-old software developer and creator of Rasoi POS"
+            },
+            "description": "Muhammad Hurres Khan (professionally known as Muhammad Hurres) is a 16-year-old software developer, hackathon builder, and creator of AI-powered and practical software tools including TeamSync AI (Workload Coordinator) and Rasoi POS. He builds with Python, FastAPI, TypeScript, React, and modern AI workflows.",
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Python",
+              "FastAPI",
+              "TypeScript",
+              "React",
+              "Progressive Web Apps",
+              "AI Task Scheduling",
+              "Restaurant POS Systems"
+            ],
+            "url": "https://github.com/muhammadhurres",
+            "sameAs": [
+              "https://github.com/muhammadhurres"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Rasoi POS by Muhammad Hurres",
+            "url": "https://muhammadhurres.github.io/Rasoi-POS/",
+            "author": { "@id": "#owner" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Rasoi POS work offline without internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Rasoi POS is an offline-first Progressive Web App (PWA). Once installed on your phone, you can take orders, track pending payments, and check finances with Wi-Fi and mobile data turned off."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my restaurant menu and order history stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All menus, orders, expenses, and financial totals are stored privately inside your phone's own local IndexedDB storage. Nothing is uploaded to any cloud server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I add my restaurant menu?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You can add dishes manually or import your existing menu from a PDF, a photo of a printed menu (using on-device OCR), an Excel (.xlsx/.xls) or CSV spreadsheet, or a JSON file, and edit it anytime."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --surface: #ffffff;
+        --surface-warm: #fffbeb;
+        --text: #1c1917;
+        --muted: #57534e;
+        --border: #e7e0d3;
+        --primary: #b45309;
+        --primary-dark: #92400e;
+        --success: #047857;
+        --warning: #c2410c;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .bg-glow {
+        position: fixed;
+        top: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 720px;
+        height: 420px;
+        background: radial-gradient(circle, rgba(180, 83, 9, 0.14), transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 20px 18px 72px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0 22px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 900;
+        font-size: 1.2rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .brand img { width: 36px; height: 36px; }
+      .nav-links { display: flex; gap: 10px; align-items: center; }
+
+      .hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 36px 24px;
+        text-align: center;
+        box-shadow: 0 12px 32px rgba(28, 25, 23, 0.07);
+        animation: fadeUp 0.7s ease-out both;
+      }
+      .hero-icon {
+        width: 82px;
+        height: 82px;
+        margin-bottom: 14px;
+        animation: floatSlow 3.4s ease-in-out infinite;
+      }
+      .pill-tag {
+        display: inline-block;
+        background: #fef3c7;
+        color: var(--primary-dark);
+        font-weight: 800;
+        font-size: 0.8rem;
+        padding: 5px 12px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.85rem, 4.5vw, 2.7rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        color: var(--muted);
+        max-width: 620px;
+        margin: 0 auto 24px;
+        font-size: 1.05rem;
+      }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 14px;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 0.98rem;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(28, 25, 23, 0.12);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), #d97706);
+        color: #fff;
+        animation: pulseGlow 2.6s infinite;
+      }
+      .btn-success {
+        background: var(--success);
+        color: #fff;
+      }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border: 1.5px solid var(--border);
+      }
+      .btn-sm { padding: 8px 14px; font-size: 0.88rem; border-radius: 10px; }
+
+      .trust-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      /* Interactive Workflow Strip */
+      .flow-section {
+        margin-top: 32px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 24px 20px;
+      }
+      .section-title {
+        text-align: center;
+        margin: 0 0 6px;
+        font-size: 1.45rem;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 0 22px;
+        font-size: 0.95rem;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+      }
+      .step-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+      .step-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--primary);
+      }
+      .step-num {
+        display: inline-flex;
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.85rem;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+      .step-card h3 { margin: 0 0 4px; font-size: 1rem; }
+      .step-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+      /* Feature Grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(28, 25, 23, 0.04);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(28, 25, 23, 0.08);
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 1.08rem;
+        color: var(--primary);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      /* Benefits Comparison */
+      .benefits {
+        margin-top: 28px;
+        background: var(--surface-warm);
+        border: 1px solid #fde68a;
+        border-radius: 20px;
+        padding: 24px 20px;
+      }
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .benefit-item {
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 14px;
+        border: 1px solid #fde68a;
+      }
+      .benefit-item strong { display: block; margin-bottom: 4px; color: var(--text); }
+      .benefit-item span { font-size: 0.88rem; color: var(--muted); }
+
+      .install-box {
+        margin-top: 26px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+      }
+      .install-box h2 { margin: 0 0 8px; font-size: 1.2rem; }
+      ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+      li { margin-bottom: 6px; }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .owner-card {
+        margin-top: 28px;
+        background: linear-gradient(135deg, #1c1917, #292524);
+        color: #faf7f2;
+        border-radius: 22px;
+        padding: 26px 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        box-shadow: 0 12px 28px rgba(28, 25, 23, 0.16);
+      }
+      .owner-badge {
+        display: inline-block;
+        align-self: flex-start;
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+        font-weight: 800;
+        font-size: 0.78rem;
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .owner-card h2 { margin: 0; font-size: 1.4rem; color: #fff; }
+      .owner-card p { margin: 0; color: #d6d3d1; font-size: 0.95rem; }
+      .owner-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+      .owner-tag {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f5f5f4;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .owner-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .owner-avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center top;
+        border: 3px solid #fcd34d;
+        flex-shrink: 0;
+      }
+
+      .faq-section {
+        margin-top: 26px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 22px;
+      }
+      .faq-item {
+        border-top: 1px solid var(--border);
+        padding: 12px 0;
+      }
+      .faq-item:first-of-type { border-top: 0; padding-top: 4px; }
+      .faq-item h3 { margin: 0 0 4px; font-size: 1rem; color: var(--text); }
+      .faq-item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+      footer {
+        margin-top: 36px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.35); }
+        50% { box-shadow: 0 0 0 10px rgba(180, 83, 9, 0); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="wrap">
+      <nav class="topbar">
+        <a class="brand" href="./">
+          <img src="./icon.svg" alt="Rasoi POS" />
+          <span>Rasoi POS</span>
+        </a>
+        <div class="nav-links">
+          <a
+            class="btn btn-outline btn-sm"
+            href="https://github.com/muhammadhurres/Rasoi-POS"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a class="btn btn-primary btn-sm" href="./pos.html">Open App</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <img class="hero-icon" src="./icon.svg" alt="Rasoi POS Icon" />
+        <div class="pill-tag">100% Offline • Private Device Storage • Zero Monthly Fees</div>
+        <h1>The Simplest Mobile POS &amp; Profit Tracker for Your Restaurant</h1>
+        <p class="subtitle">
+          Built for real kitchen &amp; counter speed. Import your menu from a PDF, photo, or spreadsheet,
+          take multiple orders at once, track pending payments, and know your exact daily profit — all
+          saved privately on your own phone.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./pos.html">Launch &amp; Install App</a>
+          <!-- Direct download link can be updated here when a release APK/ZIP is published -->
+          <a
+            class="btn btn-success"
+            href="https://github.com/muhammadhurres/Rasoi-POS/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download Releases
+          </a>
+          <a
+            class="btn btn-outline"
+            href="https://github.com/muhammadhurres/Rasoi-POS"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Source on GitHub
+          </a>
+        </div>
+
+        <div class="trust-bar">
+          <span>✓ Works Without Internet</span>
+          <span>✓ No Sign-Up Required</span>
+          <span>✓ English &amp; اردو Support</span>
+          <span>✓ Extra-Large Button Mode</span>
+        </div>
+      </section>
+
+      <section class="flow-section reveal">
+        <h2 class="section-title">How It Works in 4 Easy Steps</h2>
+        <p class="section-sub">Designed so anyone can run a busy counter without training.</p>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Add Your Menu</h3>
+            <p>Upload a PDF, snap a photo of a printed menu, import Excel/CSV, or add dishes manually anytime.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Tap Dishes &amp; Tell Total</h3>
+            <p>Select dishes for Table 1, Takeaway, or any customer name. The total updates live in bold Rs.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Pending or Payment Done</h3>
+            <p>Mark <strong>Payment Pending</strong> to multitask with other customers, then tap <strong>Payment Done</strong> when paid.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Check Profit &amp; History</h3>
+            <p>See every order by exact date, day &amp; minute, Cash vs Online totals, expenses, and net profit.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card reveal">
+          <h3>Multi-Format Menu Importer</h3>
+          <p>
+            Import from <strong>PDF, Printed Menu Photos (on-device OCR), Excel (.xlsx/.xls), CSV, or JSON</strong>.
+            Review and edit every dish name, category, price, and optional making cost before saving.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3>Open &amp; Pending Orders</h3>
+          <p>
+            Keep multiple customer orders open simultaneously. Switch between tables, adjust quantities, apply discounts,
+            and monitor all unpaid bills in the dedicated <strong>Pending</strong> counter.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3>Minute-by-Minute Order History</h3>
+          <p>
+            Every completed order is stored with exact Date, Day of Week, and Time (hours &amp; minutes). Filter
+            instantly by Year, Month, Exact Date, Day, Time Range, or dish/customer search.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3>Cash Drawer &amp; Profit Finance</h3>
+          <p>
+            View Today, This Week, This Month, or All-Time <strong>Total Sales, Cash / Online / Card breakdown</strong>,
+            optional Dish Costs, freely added Expenses, and exact <strong>Net Profit</strong>.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3>Rush-Hour Quick Picks</h3>
+          <p>
+            Your top-selling dishes automatically appear as 1-tap <strong>Quick Picks</strong> at the top of the order
+            screen so busy hours stay effortless.
+          </p>
+        </div>
+        <div class="card reveal">
+          <h3>Private Device Storage + Backup</h3>
+          <p>
+            All data lives privately inside your phone's own storage — never sent to any server. Deleting the app removes
+            its data, and optional 1-tap JSON/CSV backup keeps you safe when switching phones.
+          </p>
+        </div>
+      </section>
+
+      <section class="benefits reveal">
+        <h2 class="section-title">Why Restaurant Owners Love Rasoi POS</h2>
+        <p class="section-sub">Zero clutter. Zero subscriptions. Built for real family &amp; small businesses.</p>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <strong>100% Free &amp; Open Source</strong>
+            <span>No monthly per-terminal fees, no hidden commissions, full freedom to update anytime.</span>
+          </div>
+          <div class="benefit-item">
+            <strong>Total Privacy</strong>
+            <span>Your sales, customer orders, and profits stay strictly on your own mobile device.</span>
+          </div>
+          <div class="benefit-item">
+            <strong>Mom-Friendly Interface</strong>
+            <span>Switch between English &amp; اردو (Urdu) and turn on Extra-Large Buttons in one tap.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="install-box reveal">
+        <h2>Install on Your Phone in 10 Seconds</h2>
+        <ol>
+          <li>Tap <strong>Launch &amp; Install App</strong> above on Android (Chrome) or iPhone (Safari).</li>
+          <li>Tap the in-app <strong>Install App</strong> button (or browser menu → <strong>Add to Home Screen</strong>).</li>
+          <li>Open Rasoi POS from your home screen anytime — even with Wi-Fi and mobile data turned off.</li>
+        </ol>
+      </section>
+
+      <section class="faq-section reveal" aria-label="Frequently Asked Questions">
+        <h2 style="margin: 0 0 12px; font-size: 1.25rem;">Frequently Asked Questions</h2>
+        <article class="faq-item">
+          <h3>Does Rasoi POS work offline without internet?</h3>
+          <p>Yes. Rasoi POS is an offline-first Progressive Web App (PWA). Once installed on your phone, you can take orders, track pending payments, and check finances with Wi-Fi and mobile data turned off.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Where is my restaurant menu and order history stored?</h3>
+          <p>All menus, orders, expenses, and financial totals are stored privately inside your phone's own local IndexedDB storage. Nothing is uploaded to any cloud server.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How can I add my restaurant menu?</h3>
+          <p>You can add dishes manually or import your existing menu from a PDF, a photo of a printed menu (using on-device OCR), an Excel (.xlsx/.xls) or CSV spreadsheet, or a JSON file, and edit it anytime.</p>
+        </article>
+      </section>
+
+      <section class="owner-card reveal" aria-label="About the Creator">
+        <div class="owner-header">
+          <img
+            class="owner-avatar"
+            src="./muhammad-hurres.jpg"
+            alt="Muhammad Hurres Khan (Muhammad Hurres) — 16-year-old Software Developer and Creator of Rasoi POS"
+          />
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <span class="owner-badge">Meet the 16-Year-Old Creator &amp; Owner</span>
+            <h2>Muhammad Hurres Khan <span style="font-weight: 500; color: #fcd34d; font-size: 1rem;">(Muhammad Hurres)</span></h2>
+          </div>
+        </div>
+        <p>
+          <strong>Muhammad Hurres</strong> (Muhammad Hurres Khan) is a <strong>16-year-old software developer,
+          AI builder, and hackathon creator</strong> known for turning complex ideas into fast, practical tools —
+          including <em>TeamSync AI — Workload Coordinator</em>, Python &amp; FastAPI AI systems, and technical
+          developer tutorials.
+        </p>
+        <p>
+          At just 16, he designed and built <strong>Rasoi POS</strong> so family-run restaurants and small food
+          businesses everywhere can manage menus, pending orders, and daily profits effortlessly from any phone
+          with 100% privacy and zero subscriptions.
+        </p>
+        <div class="owner-tags">
+          <span class="owner-tag">16-Year-Old Developer</span>
+          <span class="owner-tag">AI &amp; Automation Builder</span>
+          <span class="owner-tag">Python • FastAPI • React • TS</span>
+          <span class="owner-tag">Creator of TeamSync AI &amp; Rasoi POS</span>
+        </div>
+        <div class="cta-row" style="justify-content: flex-start; margin-top: 8px;">
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://github.com/muhammadhurres"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub: @muhammadhurres
+          </a>
+          <a
+            class="btn btn-outline btn-sm"
+            style="background: transparent; color: #faf7f2; border-color: rgba(255,255,255,0.28);"
+            href="https://github.com/muhammadhurres/Rasoi-POS"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Star Rasoi POS Repo
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        Rasoi POS • Created by Muhammad Hurres Khan (Muhammad Hurres) •
+        <a href="https://github.com/muhammadhurres/Rasoi-POS" target="_blank" rel="noopener noreferrer">
+          github.com/muhammadhurres/Rasoi-POS
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

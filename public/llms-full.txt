@@ -1,0 +1,57 @@
+# Rasoi POS — Technical Reference
+
+Rasoi POS is a mobile-first React and TypeScript Progressive Web App for restaurant order, menu, and basic finance record-keeping. Vite builds two HTML entry points (`index.html` and `pos.html`) and `vite-plugin-pwa` generates a service worker and install manifest.
+
+## Application features
+
+- **Menu:** Create, edit, categorize, search, and mark dishes unavailable. Import from `.xlsx`, `.xls`, CSV, JSON, text, PDFs with extractable text, or image files. Spreadsheet/JSON rows and PDF/OCR text are parsed in the browser into candidates that can be reviewed and edited before saving. Photo OCR currently uses Tesseract.js with its English model.
+- **Orders:** Create named orders, add menu items and discounts, retain open orders, mark payment-pending orders, and mark orders paid using Cash, Online, or Card as the recorded method. No payment processing integration is configured.
+- **History:** Search paid orders and filter by year, month, exact date, weekday, and time range.
+- **Finance:** Summarize paid sales, recorded payment methods, optional per-dish costs, manual expenses, net profit, pending totals, and top-selling dishes over Today, This Week (the current day and six preceding days), This Month, or All Time.
+- **Backups:** JSON includes settings, menu items, orders, and expenses. Restoring JSON replaces the existing local stores. CSV export contains paid orders.
+- **Preferences:** English/Urdu UI labels and an enlarged-text mode.
+
+## Architecture
+
+- `src/main.tsx` mounts the React application.
+- `src/App.tsx` loads persisted state and coordinates the Order, Menu, History, and Finance screens.
+- `src/components/` contains the feature screens and menu-import review modal.
+- `src/db/storage.ts` defines the IndexedDB schema and persistence, order lifecycle, and backup/restore operations.
+- `src/types/pos.ts` defines menu, order, expense, settings, and backup data.
+- `src/utils/` contains file import, menu parsing, finance calculations, date/time filtering, currency formatting, and UI translations.
+- `src/__tests__/` contains Vitest tests for storage, menu parsing, finance calculations, and history filters.
+- `vite.config.ts` configures the two-page production build and PWA assets.
+- `.github/workflows/deploy.yml` builds and deploys `dist/` to GitHub Pages.
+
+## Development
+
+Requirements: Node.js 22 and npm.
+
+```bash
+npm ci
+npm run dev
+npm test
+npm run typecheck
+npm run build
+npm run preview
+```
+
+`npm run build` runs TypeScript project build mode and Vite. `npm run typecheck` runs `tsc --noEmit`; `npm test` runs Vitest once. There is no lint or end-to-end test script in `package.json`.
+
+## Persistence and offline behavior
+
+Menu items, orders, expenses, and settings are stored in IndexedDB for the browser profile and app origin. This repository configures no application backend, user account, or cloud sync. Data is not encrypted by the app and browser storage is not a backup; clearing site data or removing the app may cause data loss. Export backups regularly and protect the exported files.
+
+The app is designed as an offline-first PWA. Offline use depends on browser support and cached app assets; file-import offline availability is not guaranteed because the PDF worker and OCR resources are not explicitly included in the service-worker precache. The initial visit and installation require a network connection.
+
+The current production build emits a 922 kB JavaScript chunk, above Vite's default 500 kB warning threshold.
+
+## Deployment
+
+The GitHub Actions workflow runs on pushes to `main` and manual dispatch. It uses `npm ci`, `npm run build`, uploads `dist/`, and deploys the artifact using GitHub Pages. Configure the repository's Pages source as **GitHub Actions**.
+
+## Scope and license
+
+Rasoi POS provides local records and summaries; it is not an accounting service, payment processor, cloud backup service, or multi-device sync system. No license file is currently included, so the repository does not explicitly grant reuse or redistribution rights.
+
+Source repository: https://github.com/muhammadhurres/Rasoi-POS

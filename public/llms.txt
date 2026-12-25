@@ -1,0 +1,29 @@
+# Rasoi POS
+
+> Mobile-first restaurant point-of-sale and finance Progressive Web App (PWA).
+
+## What it does
+
+- Manage categorized menu items and named restaurant orders.
+- Track open, payment-pending, and paid orders; record cash, online, or card as the payment method.
+- Import menus from Excel, CSV, JSON, text, PDFs with extractable text, and images. Parsed candidates can be reviewed and edited before import. Image OCR currently uses English.
+- Search and filter paid-order history by date, weekday, time, and text.
+- Summarize sales, payment methods, optional dish costs, expenses, net profit, and top-selling dishes.
+- Export a complete JSON backup, restore from JSON, or export paid orders to CSV.
+- Use English or Urdu UI labels and an enlarged-text mode.
+
+## Storage and limitations
+
+The app stores menu, order, expense, and settings data in browser IndexedDB. This repository does not configure an application server, user accounts, or cloud synchronization. Browser data is not an encrypted or remote backup and may be lost if site data is cleared. Restoring JSON replaces the current local app data. Rasoi POS records payment methods but does not process payments.
+
+Offline use depends on browser support and cached app assets. File-import offline availability is not guaranteed because the PDF worker and OCR resources are not explicitly included in the service-worker precache. Imported menu text and OCR output are best-effort and should be checked before saving.
+
+## Project
+
+- Source repository: https://github.com/muhammadhurres/Rasoi-POS
+- Main app: `/`
+- Alternate app entry: `/pos.html`
+- Production deployment: GitHub Pages workflow on pushes to `main` and manual dispatch.
+- License: no license file is currently included.
+
+See the repository README for setup, scripts, architecture, tests, and deployment instructions.
