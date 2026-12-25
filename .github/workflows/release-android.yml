@@ -53,6 +53,8 @@ jobs:
       - name: Build signed release APK
         working-directory: android
         run: bash ./gradlew assembleRelease
+      - name: Set APK download filename
+        run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/rasoi-pos.apk
       - name: Remove signing key from runner
         if: always()
         run: rm -f android/app/release-key.jks
@@ -61,6 +63,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" \
-            android/app/build/outputs/apk/release/app-release.apk \
+            android/app/build/outputs/apk/release/rasoi-pos.apk \
             --title "Rasoi POS ${GITHUB_REF_NAME}" \
             --generate-notes
