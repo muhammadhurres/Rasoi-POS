@@ -4,6 +4,8 @@
 
 Rasoi POS is a mobile-first restaurant point-of-sale and finance Progressive Web App (PWA). It helps a restaurant manage its menu, open and paid orders, expenses, and basic sales and profit summaries. The app stores its working data in the browser's IndexedDB; this repository does not include an application server or cloud-sync service.
 
+[Open the landing page](https://muhammadhurres.github.io/Rasoi-POS/) · [Launch the POS app](https://muhammadhurres.github.io/Rasoi-POS/pos.html)
+
 ## Features
 
 - **Orders:** Create named orders, add menu items, apply discounts, keep orders open or mark them payment-pending, and record completed payments as cash, online, or card.
@@ -53,12 +55,12 @@ src/
 public/         PWA icon and static metadata files
 .github/
   workflows/    GitHub Pages build and deployment workflow
-index.html      Main app entry point
-pos.html        Alternate app entry point
+index.html      Landing page served at the GitHub Pages root
+pos.html        React POS app entry point
 vite.config.ts  Vite multi-page build and PWA configuration
 ```
 
-The React app starts in `src/main.tsx`; `src/App.tsx` coordinates the four main screens. The production build includes both `index.html` and `pos.html`.
+The React app starts in `src/main.tsx`; `src/App.tsx` coordinates the four main screens. The production build serves the static landing page at `/` and the POS app at `/pos.html`.
 
 ## Technology and dependencies
 
