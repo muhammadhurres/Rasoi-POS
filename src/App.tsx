@@ -34,7 +34,6 @@ interface BeforeInstallPromptEvent extends Event {
 export function App() {
   const [tab, setTab] = useState<Tab>('order');
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [settings, setSettings] = useState<AppSettings>({
     id: 'main',
@@ -48,24 +47,17 @@ export function App() {
   const [activeOrderId, setActiveOrderId] = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
-    try {
-      const [s, m, o, e] = await Promise.all([
-        getSettings(),
-        getAllMenuItems(),
-        getAllOrders(),
-        getAllExpenses(),
-      ]);
-      setSettings(s);
-      setMenuItems(m);
-      setOrders(o);
-      setExpenses(e);
-      setLoadError(null);
-    } catch (error) {
-      console.error('Failed to load restaurant data', error);
-      setLoadError('Could not load saved restaurant data on this device. Retry before continuing.');
-    } finally {
-      setLoading(false);
-    }
+    const [s, m, o, e] = await Promise.all([
+      getSettings(),
+      getAllMenuItems(),
+      getAllOrders(),
+      getAllExpenses(),
+    ]);
+    setSettings(s);
+    setMenuItems(m);
+    setOrders(o);
+    setExpenses(e);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
@@ -117,19 +109,6 @@ export function App() {
       <main className="main-content">
         {loading ? (
           <div className="empty-state">Loading your restaurant data...</div>
-        ) : loadError ? (
-          <div className="empty-state card" role="alert">
-            <p style={{ fontWeight: 700, marginBottom: 8 }}>{loadError}</p>
-            <button
-              className="btn btn-primary"
-              onClick={() => {
-                setLoading(true);
-                void loadAll();
-              }}
-            >
-              Retry
-            </button>
-          </div>
         ) : (
           <>
             {tab === 'order' && (
