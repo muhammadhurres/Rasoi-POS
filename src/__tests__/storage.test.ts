@@ -30,6 +30,8 @@ describe('IndexedDB private storage', () => {
 
     const items = await getAllMenuItems();
     expect(items.some((i) => i.id === dish.id)).toBe(true);
+    await expect(importBackupJson({ version: 1 })).rejects.toThrow('Invalid backup file format.');
+    expect(await getAllMenuItems()).toEqual([dish]);
 
     const order = await createOrder('Table 1');
     await updateOrder({

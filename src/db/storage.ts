@@ -36,6 +36,107 @@ const DB_VERSION = 1;
 
 let dbPromise: Promise<IDBPDatabase<RestaurantPosDB>> | null = null;
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNonNegativeNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0;
+}
+
+function isOptionalNonNegativeNumber(value: unknown): boolean {
+  return value === undefined || isFiniteNonNegativeNumber(value);
+}
+
+function isBackupMenuItem(value: unknown): value is MenuItem {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    typeof value.category === 'string' &&
+    isFiniteNonNegativeNumber(value.price) &&
+    isOptionalNonNegativeNumber(value.costPrice) &&
+    typeof value.available === 'boolean' &&
+    isFiniteNonNegativeNumber(value.createdAt) &&
+    isFiniteNonNegativeNumber(value.updatedAt)
+  );
+}
+
+function isBackupOrderItem(value: unknown): value is OrderItem {
+  return (
+    isRecord(value) &&
+    typeof value.menuItemId === 'string' &&
+    typeof value.name === 'string' &&
+    isFiniteNonNegativeNumber(value.price) &&
+    isOptionalNonNegativeNumber(value.costPrice) &&
+    typeof value.qty === 'number' &&
+    Number.isInteger(value.qty) &&
+    value.qty > 0
+  );
+}
+
+function isBackupOrder(value: unknown): value is Order {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.orderNumber === 'number' &&
+    Number.isInteger(value.orderNumber) &&
+    value.orderNumber > 0 &&
+    typeof value.label === 'string' &&
+    (value.status === 'open' || value.status === 'pending' || value.status === 'paid') &&
+    Array.isArray(value.items) &&
+    value.items.every(isBackupOrderItem) &&
+    isFiniteNonNegativeNumber(value.discount) &&
+    isFiniteNonNegativeNumber(value.subtotal) &&
+    isFiniteNonNegativeNumber(value.total) &&
+    isFiniteNonNegativeNumber(value.totalCost) &&
+    (value.paymentMethod === undefined ||
+      value.paymentMethod === 'Cash' ||
+      value.paymentMethod === 'Online' ||
+      value.paymentMethod === 'Card') &&
+    isFiniteNonNegativeNumber(value.createdAt) &&
+    isOptionalNonNegativeNumber(value.pendingAt) &&
+    isOptionalNonNegativeNumber(value.paidAt)
+  );
+}
+
+function isBackupExpense(value: unknown): value is Expense {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    typeof value.category === 'string' &&
+    isFiniteNonNegativeNumber(value.amount) &&
+    typeof value.date === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value.date) &&
+    (value.notes === undefined || typeof value.notes === 'string') &&
+    isFiniteNonNegativeNumber(value.createdAt)
+  );
+}
+
+function isAppBackupData(value: unknown): value is AppBackupData {
+  if (!isRecord(value) || !isRecord(value.settings)) return false;
+  const settings = value.settings;
+  return (
+    value.version === 1 &&
+    isFiniteNonNegativeNumber(value.exportedAt) &&
+    settings.id === 'main' &&
+    typeof settings.restaurantName === 'string' &&
+    typeof settings.currency === 'string' &&
+    typeof settings.nextOrderNumber === 'number' &&
+    Number.isInteger(settings.nextOrderNumber) &&
+    settings.nextOrderNumber > 0 &&
+    (settings.largeText === undefined || typeof settings.largeText === 'boolean') &&
+    (settings.language === undefined || settings.language === 'en' || settings.language === 'ur') &&
+    Array.isArray(value.menuItems) &&
+    value.menuItems.every(isBackupMenuItem) &&
+    Array.isArray(value.orders) &&
+    value.orders.every(isBackupOrder) &&
+    Array.isArray(value.expenses) &&
+    value.expenses.every(isBackupExpense)
+  );
+}
+
 export function resetDbCacheForTests(): void {
   dbPromise = null;
 }
@@ -287,8 +388,8 @@ export async function exportBackupJson(): Promise<AppBackupData> {
   };
 }
 
-export async function importBackupJson(data: AppBackupData): Promise<void> {
-  if (!data || data.version !== 1) {
+export async function importBackupJson(data: unknown): Promise<void> {
+  if (!isAppBackupData(data)) {
     throw new Error('Invalid backup file format.');
   }
   const db = await getDB();
