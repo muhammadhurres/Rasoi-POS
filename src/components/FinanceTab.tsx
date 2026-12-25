@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Plus, Trash2, Download, Upload, X } from 'lucide-react';
-import type { AppBackupData, AppSettings, Expense, Order } from '../types/pos';
+import type { AppSettings, Expense, Order } from '../types/pos';
 import { formatRs } from '../utils/currency';
 import { toYMD } from '../utils/dateTime';
 import { calculateFinanceSummary, type FinancePeriod } from '../utils/financeCalc';
@@ -19,6 +19,18 @@ interface FinanceTabProps {
 }
 
 const EXPENSE_CATEGORIES = ['Groceries', 'Gas / Fuel', 'Rent', 'Staff', 'Packaging', 'Utilities', 'Other'];
+
+function downloadBlob(blob: Blob, fileName: string) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  link.style.display = 'none';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export function FinanceTab({
   orders,
@@ -64,12 +76,7 @@ export function FinanceTab({
   async function handleExportJson() {
     const data = await exportBackupJson();
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `restaurant-pos-backup-${toYMD(Date.now())}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `restaurant-pos-backup-${toYMD(Date.now())}.json`);
     setBackupMsg('Backup JSON downloaded.');
   }
 
@@ -92,26 +99,27 @@ export function FinanceTab({
       );
     }
     const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `orders-${toYMD(Date.now())}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadBlob(blob, `orders-${toYMD(Date.now())}.csv`);
     setBackupMsg('Orders CSV downloaded.');
   }
 
   async function handleRestoreJson(e: React.ChangeEvent<HTMLInputElement>) {
+    const input = e.currentTarget;
     const file = e.target.files?.[0];
     if (!file) return;
+    input.value = '';
+    if (!window.confirm('Restoring this backup will replace all current menu items, orders, expenses, and settings. Continue?')) {
+      return;
+    }
     try {
       const text = await file.text();
-      const parsed = JSON.parse(text) as AppBackupData;
+      const parsed: unknown = JSON.parse(text);
       await importBackupJson(parsed);
       await onDataRestored();
       setBackupMsg('Backup restored successfully!');
-    } catch {
-      setBackupMsg('Could not restore file. Please select a valid backup JSON.');
+    } catch (error) {
+      console.error('Failed to restore backup', error);
+      setBackupMsg(error instanceof Error ? `Restore failed: ${error.message}` : 'Restore failed.');
     }
   }
 
