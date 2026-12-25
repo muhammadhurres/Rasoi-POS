@@ -103,14 +103,14 @@ You can send the Base64 value directly to GitHub CLI without printing it:
 [Convert]::ToBase64String([IO.File]::ReadAllBytes(".\rasoi-pos-release.jks")) | gh secret set ANDROID_KEYSTORE_BASE64
 ```
 
-After all four secrets are set, push a version tag to trigger the signed APK build and GitHub Release:
+After all four secrets are set, push a new, unused version tag to trigger the signed APK build and GitHub Release. For example:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
-For a local debug build, install Android Studio with Android SDK Platform 37 and use JDK 21 for Gradle:
+For a local debug build, install Android Studio with Android SDK Platform 36 and use JDK 21 for Gradle:
 
 ```powershell
 npm ci

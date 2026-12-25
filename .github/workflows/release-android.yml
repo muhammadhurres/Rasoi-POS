@@ -26,7 +26,7 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-37" "platform-tools"
+        run: sdkmanager "platforms;android-36" "platform-tools"
       - run: npm ci
       - run: npm run build:android
       - run: npx cap sync android
