@@ -52,7 +52,7 @@ jobs:
           echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
       - name: Build signed release APK
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: bash ./gradlew assembleRelease
       - name: Remove signing key from runner
         if: always()
         run: rm -f android/app/release-key.jks
