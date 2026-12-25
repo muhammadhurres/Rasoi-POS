@@ -17,7 +17,7 @@ Rasoi POS is a mobile-first restaurant point-of-sale and finance Progressive Web
 
 ## Requirements
 
-- Node.js 22 (the GitHub Pages workflow uses Node.js 22)
+- Node.js 22
 - npm
 
 ## Run locally
@@ -39,6 +39,9 @@ npm run dev -- --host 0.0.0.0
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
 | `npm run build` | Type-check with TypeScript project build mode and create the production site in `dist/`. |
+| `npm run build:android` | Build the web app and prepare the Capacitor app assets. |
+| `npm run android:sync` | Build web assets and sync them into the Android project. |
+| `npm run android:open` | Open the native project in Android Studio. |
 | `npm run preview` | Preview the production build locally. Run `npm run build` first. |
 | `npm test` | Run the Vitest unit tests once. |
 | `npm run typecheck` | Run the TypeScript compiler without emitting files. |
@@ -53,19 +56,76 @@ src/
   utils/        Menu parsing, file import, finance calculations, dates, currency, and UI text
   __tests__/    Unit tests for persistence, parsers, finance calculations, and date filters
 public/         PWA icon and static metadata files
+android/        Capacitor Android project
+scripts/        Build helpers
 .github/
-  workflows/    GitHub Pages build and deployment workflow
-index.html      Landing page served at the GitHub Pages root
+  workflows/    GitHub Pages deployment and Android release workflows
+index.html      Landing page served at the site root
 pos.html        React POS app entry point
 vite.config.ts  Vite multi-page build and PWA configuration
 ```
 
-The React app starts in `src/main.tsx`; `src/App.tsx` coordinates the four main screens. The production build serves the static landing page at `/` and the POS app at `/pos.html`.
+The React app starts in `src/main.tsx`; `src/App.tsx` coordinates the four main screens. The production web build serves the static landing page at `/` and the POS app at `/pos.html`. The Android wrapper opens the POS app directly.
+
+## Deployment
+
+### GitHub Pages
+
+The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app with `npm ci` and `npm run build`, then deploys `dist/` to GitHub Pages. It runs on pushes to `main` and on manual workflow dispatch. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
+
+After a successful Pages deployment:
+
+- Landing page: `https://muhammadhurres.github.io/Rasoi-POS/`
+- POS app: `https://muhammadhurres.github.io/Rasoi-POS/pos.html`
+
+### Vercel
+
+Import this GitHub repository into Vercel. The included `vercel.json` builds with `npm run build` and publishes `dist/`; the root URL serves the landing page and `/pos.html` serves the PWA.
+
+### Android APK and GitHub Releases
+
+The Android app is a Capacitor wrapper around the PWA. Before creating a release, generate one persistent Android signing key and add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+- `ANDROID_KEYSTORE_BASE64` — Base64-encoded `.jks` file
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
+Keep the keystore and its passwords private and backed up securely. Never commit the keystore or share it in chat; losing the key prevents updates to the installed app. With JDK 21 available, generate the key on Windows:
+
+```powershell
+keytool -genkeypair -v -keystore rasoi-pos-release.jks -alias rasoipos -keyalg RSA -keysize 2048 -validity 10000
+```
+
+You can send the Base64 value directly to GitHub CLI without printing it:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes(".\rasoi-pos-release.jks")) | gh secret set ANDROID_KEYSTORE_BASE64
+```
+
+After all four secrets are set, push a version tag to trigger the signed APK build and GitHub Release:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+For a local debug build, install Android Studio with Android SDK Platform 37 and use JDK 21 for Gradle:
+
+```powershell
+npm ci
+npm run android:sync
+cd android
+.\gradlew.bat assembleDebug
+```
+
+The local debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Technology and dependencies
 
 - **UI:** React 18, React DOM, and Lucide icons (`lucide-react`).
 - **Build and PWA:** Vite, the Vite React plugin, and `vite-plugin-pwa`.
+- **Android:** Capacitor.
 - **Browser storage:** `idb` for IndexedDB access.
 - **Menu imports:** `pdfjs-dist` for PDF text, `tesseract.js` for image OCR, and `xlsx` for spreadsheet and CSV parsing.
 - **Types and tests:** TypeScript, Vitest, and `fake-indexeddb` for storage tests.
@@ -77,14 +137,6 @@ Menu items, orders, expenses, and settings are stored in IndexedDB in the browse
 Restoring a JSON backup replaces the existing app data in that browser. Export a current backup before restoring if you need to keep the current data. CSV export contains paid orders; use JSON for the complete backup, including settings, menu, orders, and expenses.
 
 The app is designed as an installable, offline-first PWA. Offline use depends on browser support and the app assets having been loaded and cached; the first visit and installation require a network connection. File-import offline availability is not guaranteed: the PDF worker and OCR resources are not explicitly included in the service-worker precache configuration. Menu-photo OCR uses Tesseract.js and the English language model.
-
-## Deployment
-
-The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds the app with `npm ci` and `npm run build`, then deploys `dist/` to GitHub Pages. It runs on pushes to `main` and on manual workflow dispatch. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-
-After a successful Pages deployment, the app is served at:
-
-`https://muhammadhurres.github.io/Rasoi-POS/`
 
 ## Tests
 

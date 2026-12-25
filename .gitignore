@@ -1,5 +1,12 @@
 node_modules/
 dist/
+android-web/
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/build/
 *.tsbuildinfo
+*.jks
+*.keystore
 .DS_Store
 Thumbs.db

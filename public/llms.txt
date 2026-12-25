@@ -1,29 +1,20 @@
 # Rasoi POS
 
-> Mobile-first restaurant point-of-sale and finance Progressive Web App (PWA).
+> Offline-first, zero-fee mobile Restaurant POS & Finance PWA stored privately on the user's own device.
 
-## What it does
+Created by **Muhammad Hurres Khan** (professionally known as **Muhammad Hurres**), a 16-year-old software developer, AI builder, and hackathon creator (known for *TeamSync AI — Workload Coordinator*, Python/FastAPI AI tools, and *Rasoi POS*).
 
-- Manage categorized menu items and named restaurant orders.
-- Track open, payment-pending, and paid orders; record cash, online, or card as the payment method.
-- Import menus from Excel, CSV, JSON, text, PDFs with extractable text, and images. Parsed candidates can be reviewed and edited before import. Image OCR currently uses English.
-- Search and filter paid-order history by date, weekday, time, and text.
-- Summarize sales, payment methods, optional dish costs, expenses, net profit, and top-selling dishes.
-- Export a complete JSON backup, restore from JSON, or export paid orders to CSV.
-- Use English or Urdu UI labels and an enlarged-text mode.
+## Key Capabilities
+- **Private Device Storage**: Uses on-device IndexedDB with zero cloud/server dependency. Uninstalling the app deletes its local data; optional 1-tap JSON/CSV backup is included.
+- **Multi-Format Menu Import**: Import menus from PDF, printed menu photos (on-device OCR), Excel (`.xlsx`/`.xls`), CSV, JSON, or add/edit/delete dishes manually anytime.
+- **Open & Pending Orders**: Handle multiple tables/customers at once, show clear totals in PKR (`Rs`), mark orders as **Payment Pending** to multitask, and complete with **Payment Done** (`Cash`, `Online`, `Card`).
+- **Minute-by-Minute Order History**: Filter paid orders by Year, Month, Exact Date, Day of Week, and Time Range (hours & minutes).
+- **Finance & Profit Tracking**: Today / This Week / This Month / All-Time Sales, Cash vs Online vs Card drawer breakdown, optional Dish Costs, freely added Expenses, Net Profit, and Top Dishes.
+- **Accessible Mobile UI**: English & اردو (Urdu) language toggle, Extra-Large Buttons mode, and Rush-Hour Quick Picks.
 
-## Storage and limitations
-
-The app stores menu, order, expense, and settings data in browser IndexedDB. This repository does not configure an application server, user accounts, or cloud synchronization. Browser data is not an encrypted or remote backup and may be lost if site data is cleared. Restoring JSON replaces the current local app data. Rasoi POS records payment methods but does not process payments.
-
-Offline use depends on browser support and cached app assets. File-import offline availability is not guaranteed because the PDF worker and OCR resources are not explicitly included in the service-worker precache. Imported menu text and OCR output are best-effort and should be checked before saving.
-
-## Project
-
-- Source repository: https://github.com/muhammadhurres/Rasoi-POS
-- Main app: `/`
-- Alternate app entry: `/pos.html`
-- Production deployment: GitHub Pages workflow on pushes to `main` and manual dispatch.
-- License: no license file is currently included.
-
-See the repository README for setup, scripts, architecture, tests, and deployment instructions.
+## Links
+- App Showcase: https://muhammadhurres.github.io/Rasoi-POS/
+- Launch POS App: https://muhammadhurres.github.io/Rasoi-POS/pos.html
+- GitHub Repository: https://github.com/muhammadhurres/Rasoi-POS
+- Creator Profile: https://github.com/muhammadhurres
+- Creator Photo: https://muhammadhurres.github.io/Rasoi-POS/muhammad-hurres.jpg
