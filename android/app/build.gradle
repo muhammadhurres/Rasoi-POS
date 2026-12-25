@@ -46,6 +46,13 @@ android {
     }
 }
 
+configurations.configureEach {
+    resolutionStrategy.force(
+        "androidx.core:core:$androidxCoreVersion",
+        "androidx.core:core-ktx:$androidxCoreVersion"
+    )
+}
+
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
